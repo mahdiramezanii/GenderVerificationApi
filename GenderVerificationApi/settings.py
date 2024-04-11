@@ -33,6 +33,7 @@ INSTALLED_APPS = [
 
     "rest_framework",
 
+
     #MyApps
     "apps.HomeApp.apps.HomeappConfig",
 ]
@@ -117,6 +118,7 @@ USE_TZ = True
 STATICFILES_DIRS=[path.join(BASE_DIR,"static")]
 STATIC_DIR=BASE_DIR/"static"
 STATIC_URL = 'static/'
+STATIC_ROOT=path.join(BASE_DIR,"assets")
 MEDIA_ROOT=path.join(BASE_DIR,"media")
 MEDIA_URL = '/media/'
 # Default primary key field type

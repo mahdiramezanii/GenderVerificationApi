@@ -26,10 +26,10 @@ def Gender_Verification(image_path):
         cv2.rectangle(image, (x, y), (x + h, y + w), (80, 190, 250), 2)
         test = image[y:y + h, x:x + w]
 
-        image_name = f"test_image-{get_random_string(5)}.png"
+        image_name = f"face-{get_random_string(5)}.png"
         image_path = os.path.join(settings.MEDIA_ROOT, image_name)
         cv2.imwrite(image_path,test)
-        faces+=(f"/media/{image_name} ")
+        faces+=(f"/media/{image_name},")
 
         try:
 
