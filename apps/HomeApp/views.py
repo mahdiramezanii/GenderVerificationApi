@@ -1,32 +1,16 @@
+import os
+import cv2
+from PIL import Image
+from django.conf import settings
 from django.shortcuts import render
+from django.utils.crypto import get_random_string
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from . import ML
+from .ML import Gender_Verification
 from .models import GenderDetectionModels
 from .serializers import GenderDetectionSerializers
-@api_view()
-def home_view(request):
-
-    return  Response(data={
-"message":"Hi im restFramework"
-    })
-
-
-class HomeCBV(APIView):
-
-    def get(self,request):
-
-        return Response(data={"1":"mahdi","2":"tannaz","3":"reza","4":"ali","5":"abbas"})
-
-    def post(self,request):
-
-        data=request.data
-        print(data)
-
-        return Response({
-            "message":f"{data.get('name')} {data.get('image')}"
-        })
-
 
 class GenderVerificationView(APIView):
 
@@ -40,6 +24,19 @@ class GenderVerificationView(APIView):
 
     def post(self,request):
 
-        data=request.data["image"]
-        GenderDetectionModels.objects.create(image=data)
-        return Response({"message":"sucsess"},status=200)
+        image=request.data["image"]
+
+        if image:
+            image = Image.open(image).convert('RGB')
+            image_name = f"webcam_image-{get_random_string(5)}.png"
+            image_path = os.path.join(settings.MEDIA_ROOT, image_name)
+            image.save(image_path)
+
+            image_2=Gender_Verification(image_path)
+            image_name = f"gens_image-{get_random_string(5)}.png"
+            image_path = os.path.join(settings.MEDIA_ROOT, image_name)
+            cv2.imwrite(image_path, image_2)
+            GenderDetectionModels.objects.create(image=image_name)
+            return Response({"message":"sucsess"},status=200)
+        else:
+            return Response({"message": "error"}, status=404)
