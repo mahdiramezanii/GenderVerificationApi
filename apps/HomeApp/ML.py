@@ -3,6 +3,8 @@ import numpy as np
 from deepface import DeepFace
 import os
 
+from django.utils.crypto import get_random_string
+
 from GenderVerificationApi import settings
 
 STATIC_DIR=settings.STATIC_DIR
@@ -13,6 +15,7 @@ def Gender_Verification(image_path):
     face_cascade = cv2.CascadeClassifier(os.path.join(STATIC_DIR,"heer-algoritm/haarcascade_frontalface_default.xml"))
     face,number_of_detaction=face_cascade.detectMultiScale2(image,scaleFactor=1.05,minNeighbors=10)
     font = cv2.FONT_HERSHEY_SIMPLEX
+    faces=""
 
     fontScale = 1
     color = (255, 0, 0)
@@ -22,6 +25,11 @@ def Gender_Verification(image_path):
 
         cv2.rectangle(image, (x, y), (x + h, y + w), (80, 190, 250), 2)
         test = image[y:y + h, x:x + w]
+
+        image_name = f"test_image-{get_random_string(5)}.png"
+        image_path = os.path.join(settings.MEDIA_ROOT, image_name)
+        cv2.imwrite(image_path,test)
+        faces+=(f"/media/{image_name} ")
 
         try:
 
@@ -43,7 +51,7 @@ def Gender_Verification(image_path):
 
 
 
-    return image
+    return [image,faces]
 
 
 

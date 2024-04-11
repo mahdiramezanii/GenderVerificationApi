@@ -19,7 +19,8 @@ class GenderVerificationView(APIView):
         ser=GenderDetectionSerializers(instance=queryset)
 
         return Response({
-            "item":ser.data
+            "item":ser.data["image"],
+            "faces":(ser.data["face"]).split(" ")
         })
 
     def post(self,request):
@@ -31,12 +32,12 @@ class GenderVerificationView(APIView):
             image_name = f"webcam_image-{get_random_string(5)}.png"
             image_path = os.path.join(settings.MEDIA_ROOT, image_name)
             image.save(image_path)
-
-            image_2=Gender_Verification(image_path)
+            image_2,face=Gender_Verification(image_path)
             image_name = f"gens_image-{get_random_string(5)}.png"
             image_path = os.path.join(settings.MEDIA_ROOT, image_name)
             cv2.imwrite(image_path, image_2)
-            GenderDetectionModels.objects.create(image=image_name)
+            GenderDetectionModels.objects.create(image=image_name,face=face)
+
             return Response({"message":"sucsess"},status=200)
         else:
             return Response({"message": "error"}, status=404)
