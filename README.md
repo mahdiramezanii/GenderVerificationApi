@@ -1,4 +1,4 @@
-به راهنمای پروژه خودتان خوش آمدید! 
+به راهنمای پروژه خوش آمدید! 
 
 # تشخیص جنسیت از عکس با استفاده از Django REST
 
@@ -67,6 +67,5 @@
 <img src="https://raw.githubusercontent.com/mahdiramezanii/GenderVerificationApi/main/Screenshot%202024-04-12%20at%2001-52-59%20Gender%20Verification%20%E2%80%93%20Django%20REST%20framework.png">
 
 <br>
-<img src="https://raw.githubusercontent.com/mahdiramezanii/GenderVerificationApi/main/Screenshot%202024-04-15%20225239.png
-">
+<img src="https://raw.githubusercontent.com/mahdiramezanii/GenderVerificationApi/main/Screenshot%202024-04-15%20225239.png">
 
