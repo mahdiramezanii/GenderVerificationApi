@@ -64,8 +64,8 @@
 <h1>پیاده سازی  </h1>
 
 
-<img src="https://raw.githubusercontent.com/mahdiramezanii/GenderVerificationApi/main/Screenshot%202024-04-12%20at%2001-52-59%20Gender%20Verification%20%E2%80%93%20Django%20REST%20framework.png">
+<img src="https://raw.githubusercontent.com/mahdiramezanii/GenderVerificationApi/main/Screenshot%202024-04-12%20at%2001-52-59%20Gender%20Verification%20%E2%80%93%20Django%20REST%20framework.png?token=GHSAT0AAAAAACNEZ3Q7ZN4XJR2NQSWI5IWSZROSN5A">
 
 <br>
-<img src="https://raw.githubusercontent.com/mahdiramezanii/GenderVerificationApi/main/Screenshot%202024-04-15%20225239.png">
+<img src="https://raw.githubusercontent.com/mahdiramezanii/GenderVerificationApi/main/Screenshot%202024-04-15%20225239.png?token=GHSAT0AAAAAACNEZ3Q67JKMOFA3VSMVD5TGZROSN6Q">
 
