@@ -4,5 +4,5 @@ app_name="HomeApp"
 
 urlpatterns=[
 
-    path("gender_verification/",views.GenderVerificationView.as_view(),name="gender_verification")
+    path("gender_verification/",views.GenderVerificationView.as_view(),name="gender_verification"),
 ]
