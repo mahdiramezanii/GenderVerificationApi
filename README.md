@@ -1,71 +1,169 @@
-به راهنمای پروژه خوش آمدید! 
+# Gender Verification API
 
-# تشخیص جنسیت از عکس با استفاده از Django REST
+### Face Detection & Gender Classification using Django REST Framework
 
-این پروژه یک وب اپلیکیشن ساده است که با استفاده از جنگو و رست فریم ورک، قابلیت تشخیص جنسیت افراد در یک عکس را فراهم می‌کند. با این اپلیکیشن، شما می‌توانید یک تصویر را بارگذاری کنید و سپس جنسیت هر فرد در تصویر را مشاهده کنید.
+A web-based application developed with **Python, Django REST Framework, and OpenCV** to detect human faces in images and perform automated gender classification.
 
-## نصب و راه‌اندازی
+The application allows users to upload an image containing one or multiple people, automatically detects faces, analyzes each detected face, and displays the results directly on the processed image with bounding boxes and classification labels.
 
-1. **Clone این مخزن:**
-   ```bash
-   git clone https://github.com/mahdiramezanii/GenderVerificationApi
-   ```
+---
 
-2. **وارد محیط مجازی شوید:**
-   ```bash
-   cd your_project
-   python -m venv venv
-   source venv/bin/activate  # برای سیستم‌های لینوکس / macOS
-   .\venv\Scripts\activate   # برای ویندوز
-   ```
+## ✨ Features
 
-3. **نصب وابستگی‌ها:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+- **Image Upload:** Upload images through a simple web interface.
+- **Face Detection:** Detect multiple faces in a single image using OpenCV.
+- **Gender Classification:** Predict gender categories for detected faces.
+- **Image Processing:** Process uploaded images and identify facial regions.
+- **Visual Results:** Display detected faces with bounding boxes and classification labels.
+- **RESTful Architecture:** Built using Django REST Framework.
+- **Simple Interface:** Easy-to-use interface for uploading images and viewing results.
 
-4. **اجرای مایگریشن‌ها:**
-   ```bash
-   python manage.py migrate
-   ```
+---
 
-5. **اجرای سرور:**
-   ```bash
-   python manage.py runserver
-   ```
+## 🛠️ Technology Stack
 
-حالا می‌توانید به آدرس `http://localhost:8000/` بروید و از ویژگی‌های اپلیکیشن استفاده کنید.
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Django | Web application framework |
+| Django REST Framework | REST API development |
+| OpenCV | Image processing and face detection |
+| PyGender-Detector | Gender classification |
+| SQLite | Default database |
 
-## استفاده
+---
 
-1. **بارگذاری تصویر:**
-   رفته به آدرس `http://localhost:8000/upload/` و تصویر مورد نظر را بارگذاری کنید.
+## 🚀 Installation & Setup
 
-2. **تشخیص جنسیت:**
-   پس از بارگذاری تصویر، اپلیکیشن به طور خودکار شروع به تشخیص چهره‌ها و جنسیت آنها می‌کند.
+Follow these steps to run the project locally.
 
-3. **نمایش نتایج:**
-   پس از پردازش تصویر، نتایج تشخیص جنسیت بر روی صفحه نمایش داده می‌شود. همچنین عکس نهایی با مشخص شدن جنسیت هر فرد به همراه علامت گذاری بر روی چهره‌ها نمایش داده می‌شود.
+### 1. Clone the Repository
 
-## منابع
+```bash
+git clone https://github.com/mahdiramezanii/GenderVerificationApi.git
+```
 
-برای ایجاد این پروژه، از منابع زیر استفاده شده است:
+Navigate to the project directory:
 
-- Django: [لینک داکیومنتیشن](https://docs.djangoproject.com/en/stable/)
-- Django Rest Framework: [لینک داکیومنتیشن](https://www.django-rest-framework.org/)
-- OpenCV: [لینک داکیومنتیشن](https://docs.opencv.org/)
-- Python Gender Detector Library: [لینک مخزن](https://github.com/antonpaquin/PyGender-Detector)
+```bash
+cd GenderVerificationApi
+```
 
-## مجوز
+### 2. Create a Virtual Environment
 
-این پروژه تحت مجوز [MIT License](LICENSE) منتشر شده است. برای جزئیات بیشتر، لطفاً فایل لایسنس را مطالعه کنید.
+**Windows:**
 
-اگر سوال یا بازخوردی دارید، لطفاً با من تماس بگیرید. امیدوارم که از استفاده از این پروژه لذت ببرید!
-<h1>پیاده سازی  </h1>
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
 
+**Linux / macOS:**
 
-<img src="https://raw.githubusercontent.com/mahdiramezanii/GenderVerificationApi/main/Screenshot%202024-04-12%20at%2001-52-59%20Gender%20Verification%20%E2%80%93%20Django%20REST%20framework.png?token=GHSAT0AAAAAACNEZ3Q7ZN4XJR2NQSWI5IWSZROSN5A">
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
 
-<br>
-<img src="https://raw.githubusercontent.com/mahdiramezanii/GenderVerificationApi/main/Screenshot%202024-04-15%20225239.png?token=GHSAT0AAAAAACNEZ3Q67JKMOFA3VSMVD5TGZROSN6Q">
+### 3. Install Dependencies
 
+Install the required Python packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Apply Database Migrations
+
+```bash
+python manage.py migrate
+```
+
+### 5. Run the Development Server
+
+```bash
+python manage.py runserver
+```
+
+The application will be available at:
+
+**http://127.0.0.1:8000/**
+
+---
+
+## 📖 Usage
+
+Using the application is straightforward:
+
+1. Open the application in your browser.
+2. Navigate to the image upload page:
+
+   `http://127.0.0.1:8000/upload/`
+
+3. Select an image containing one or more faces.
+4. Upload the image and let the application process it.
+5. View the results, including detected faces, bounding boxes, and corresponding gender classification labels.
+
+The processed image is displayed with visual annotations to make the detection results easier to understand.
+
+---
+
+## 🖼️ Screenshots
+
+Explore the application interface and see how the face detection and gender classification process works.
+
+### 1. Application Interface
+
+![Gender Verification - Application Interface](https://raw.githubusercontent.com/mahdiramezanii/GenderVerificationApi/main/Screenshot%202024-04-12%20at%2001-52-59%20Gender%20Verification%20%E2%80%93%20Django%20REST%20framework.png)
+
+### 2. Face Detection & Gender Classification Results
+
+![Gender Verification - Detection Results](https://raw.githubusercontent.com/mahdiramezanii/GenderVerificationApi/main/Screenshot%202024-04-15%20225239.png)
+
+---
+
+## 📚 References & Documentation
+
+This project uses the following technologies and resources:
+
+- [Django Documentation](https://docs.djangoproject.com/en/stable/)
+- [Django REST Framework](https://www.django-rest-framework.org/)
+- [OpenCV Documentation](https://docs.opencv.org/)
+- [PyGender-Detector](https://github.com/antonpaquin/PyGender-Detector)
+
+---
+
+## ⚠️ Limitations & Disclaimer
+
+Gender classification based on facial images is an automated prediction and should not be considered a reliable determination of a person's actual gender identity.
+
+The accuracy of predictions may vary depending on several factors, including:
+
+- Image quality and resolution.
+- Lighting conditions.
+- Face orientation and visibility.
+- Performance and limitations of the underlying classification model.
+
+This project is intended for educational and experimental purposes.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+See the [LICENSE](https://github.com/mahdiramezanii/GenderVerificationApi/blob/main/LICENSE) file for more information.
+
+---
+
+## 👨‍💻 Author
+
+**Mahdi Ramezani**
+
+- GitHub: [@mahdiramezanii](https://github.com/mahdiramezanii)
+
+---
+
+If you find this project useful, consider giving it a ⭐ on GitHub!
+
+Contributions, suggestions, and feedback are always welcome.
